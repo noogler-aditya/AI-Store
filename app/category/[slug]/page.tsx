@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { toolsData } from '../../../data/tools';
 import { Metadata } from 'next';
+import ToolCard from '../../../components/ToolCard';
 // import BackButton from './BackButton'; // We will create this client component
 
 // Define TypeScript interfaces
@@ -92,38 +93,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen relative">
+      {/* Ambient background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-purple-950/10 via-transparent to-cyan-950/10 pointer-events-none" />
+      
       {/* Category Header */}
-      <section className="category-header-animate pt-20 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
-          {/* Breadcrumb Navigation */}
-          <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
+      <section className="category-header-animate pt-24 pb-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Premium Breadcrumb Navigation */}
+          <nav className="flex items-center space-x-2 text-sm mb-8 font-medium">
             <Link
               href="/"
-              className="flex items-center space-x-1 text-gray-50"
+              className="flex items-center space-x-1.5 text-gray-400 hover:text-purple-400 transition-colors duration-200 group"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
               <span>Home</span>
             </Link>
-            <span>/</span>
-            <span className="text-gray-50 font-medium">{categoryName}</span>
+            <span className="text-gray-600">/</span>
+            <span className="text-gray-50 font-semibold">{categoryName}</span>
           </nav>
-          
-          {/* ✅ Use the dedicated BackButton Client Component */}
-          {/* <BackButton /> */}
 
-          {/* Category Title and Info */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-50 mb-4">
-              {categoryName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">AI Tools</span>
+          {/* Premium Category Title and Info */}
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl md:text-7xl font-extrabold text-gray-50 mb-6 tracking-tight leading-tight">
+              {categoryName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">AI Tools</span>
             </h1>
-            <p className="text-xl text-gray-600 mb-6">
+            <p className="text-xl md:text-2xl text-gray-400 mb-10 font-light tracking-wide leading-relaxed">
               Discover the best {categoryName.toLowerCase()} AI tools to enhance your workflow and productivity.
             </p>
-            <div className="inline-flex items-center space-x-2 bg-gray-800 backdrop-blur-sm rounded-full px-6 py-3 border border-gray-200 shadow-sm">
-              <span className="text-sm font-medium text-gray-200">
+            <div className="inline-flex items-center space-x-3 bg-gradient-to-r from-gray-800/60 to-gray-900/60 backdrop-blur-xl rounded-full px-8 py-4 border border-gray-700/50 shadow-xl shadow-purple-500/10">
+              <div className="w-2 h-2 bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full animate-pulse" />
+              <span className="text-base font-semibold text-gray-200 tracking-wide">
                 {tools.length} {tools.length === 1 ? 'tool' : 'tools'} available
               </span>
             </div>
@@ -131,40 +133,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </section>
 
-      {/* Tools Grid */}
-      <section className="py-12">
+      {/* Premium Tools Grid */}
+      <section className="py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {tools.map((tool, index) => (
-              // ✅ Convert the clickable div to an anchor <a> tag for external links
-              <a
-                key={tool.id}
-                href={tool.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card p-6 transition-transform duration-200 cursor-pointer group relative rounded-xl bg-white/10 backdrop-blur-md hover:scale-105"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* ... The rest of your card's inner content ... */}
-                <div className="relative flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-green-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 shadow-sm">
-                      {tool.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-50 bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-cyan-500">
-                        {tool.name}
-                      </h3>
-                      {/* ... other inner elements like featured tag ... */}
-                    </div>
-                  </div>
-                  {/* ... arrow icon ... */}
-                </div>
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed line-clamp-3">
-                  {tool.description}
-                </p>
-                {/* ... other card metadata ... */}
-              </a>
+              <ToolCard key={tool.id} tool={tool} index={index} />
             ))}
           </div>
         </div>

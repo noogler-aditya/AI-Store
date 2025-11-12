@@ -13,21 +13,15 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      style={{
-        width: '100%',
-        padding: '20px 0',
-        color: '#333',              
-        textAlign: 'center',
-        marginTop: '50px', 
-      }}
-    >
-      <p style={{ margin: 0, fontSize: '0.9rem'}}>
-        &copy; {currentYear} AI Store. All rights reserved.
-      </p>
-      <p style={{ margin: '5px 0 0 0', fontSize: '0.8rem', color: '#666' }}>
-        Making searching AI Tools easier.
-      </p>
+    <footer className="w-full py-12 text-center mt-20 border-t border-gray-800/50 bg-gradient-to-b from-transparent to-gray-900/50">
+      <div className="max-w-7xl mx-auto px-4">
+        <p className="text-gray-400 text-sm font-medium mb-2">
+          &copy; {currentYear} <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold">AI Store</span>. All rights reserved.
+        </p>
+        <p className="text-gray-500 text-xs font-light tracking-wide">
+          Making searching AI Tools easier.
+        </p>
+      </div>
     </footer>
   );
 };

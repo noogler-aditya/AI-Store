@@ -1,85 +1,25 @@
 'use client'
 
-import { Code, Palette, PenTool, BarChart3, GraduationCap, Bot, Presentation, Mail, Image, FileSpreadsheet, Calendar, Brain, Video, Zap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { toolsData } from '../data/tools'; // Assuming toolsData is correctly imported from '../data/toolss'
+import { toolsData } from '../data/tools';
+import { getCategoryIcon } from '../utils/iconMapping';
 
-// 1. Define the base structure for the categories (without the dynamic count)
+// Define the base structure for the categories (without the dynamic count)
 const baseCategories = [
-    {
-      icon: Bot,
-      name: "Chatbots",
-      color: "bg-blue-100 text-blue-600",
-      popular: true
-    },
-    {
-      icon: Presentation,
-      name: "Presentation",
-      color: "bg-purple-100 text-purple-600",
-      popular: true
-    },
-    {
-      icon: Code,
-      name: "Coding",
-      color: "bg-green-100 text-green-600",
-      popular: true
-    },
-    {
-      icon: Mail,
-      name: "Email",
-      color: "bg-red-100 text-red-600"
-    },
-    {
-      icon: Image,
-      name: "Image Generation",
-      color: "bg-pink-100 text-pink-600",
-      popular: true
-    },
-    {
-      icon: FileSpreadsheet,
-      name: "Spreadsheet",
-      color: "bg-orange-100 text-orange-600"
-    },
-    {
-      icon: GraduationCap,
-      name: "Meeting Notes",
-      color: "bg-indigo-100 text-indigo-600"
-    },
-    {
-      icon: Zap,
-      name: "Workflow Automation",
-      color: "bg-teal-100 text-teal-600"
-    },
-    {
-      icon: PenTool,
-      name: "Writing",
-      color: "bg-emerald-100 text-emerald-600"
-    },
-    {
-      icon: Calendar,
-      name: "Scheduling",
-      color: "bg-cyan-100 text-cyan-600"
-    },
-    {
-      icon: Brain,
-      name: "Knowledge Management",
-      color: "bg-amber-100 text-amber-600"
-    },
-    {
-      icon: Video,
-      name: "Video Generation",
-      color: "bg-rose-100 text-rose-600"
-    },
-    {
-      icon: Palette,
-      name: "Design",
-      color: "bg-violet-100 text-violet-600"
-    },
-    {
-      icon: BarChart3,
-      name: "Data Visualization",
-      color: "bg-lime-100 text-lime-600"
-    }
+    { name: "Chatbots", popular: true },
+    { name: "Presentation", popular: true },
+    { name: "Coding", popular: true },
+    { name: "Email" },
+    { name: "Image Generation", popular: true },
+    { name: "Spreadsheet" },
+    { name: "Meeting Notes" },
+    { name: "Workflow Automation" },
+    { name: "Writing" },
+    { name: "Scheduling" },
+    { name: "Knowledge Management" },
+    { name: "Video Generation" },
+    { name: "Design" },
+    { name: "Data Visualization" }
 ];
 
 
@@ -109,43 +49,66 @@ export default function CategoriesSection() {
     }
 
     return (
-        <section className=" py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl font-bold text-gray-50 mb-4">
+        <section className="py-24 relative">
+            {/* Subtle gradient background overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-950/5 to-transparent pointer-events-none" />
+            
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                {/* Premium Section Header */}
+                <div className="text-center mb-20">
+                    <h2 className="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 mb-6 tracking-tight leading-tight">
                         Explore by Category
                     </h2>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+                    <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-light tracking-wide leading-relaxed">
                         Discover AI tools organized by your specific needs and industry
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                    {categoriesWithExactCount.map((category, index) => (
-                        <div
-                            key={index}
-                            onClick={() => handleCategoryClick(category.name)}
-                            className="card p-6 transition-transform duration-200 cursor-pointer group relative rounded-xl bg-white/10 backdrop-blur-md hover:scale-105"
-                        >
-                            {category.popular && (
-                                <div className="absolute -top-2 -right-2 bg-accent text-gray-50 text-xs px-2 py-1 rounded-full font-medium">
-                                    Popular
+                {/* Premium Cards Grid */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                    {categoriesWithExactCount.map((category, index) => {
+                        const iconConfig = getCategoryIcon(category.name);
+                        const IconComponent = iconConfig.icon;
+                        
+                        return (
+                            <div
+                                key={index}
+                                onClick={() => handleCategoryClick(category.name)}
+                                className="category-card-animate group relative cursor-pointer"
+                                style={{ animationDelay: `${index * 0.05}s` }}
+                            >
+                                {/* Glassmorphic card with gradient border */}
+                                <div className="relative h-full p-6 rounded-2xl bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-gray-700/50 transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:border-purple-500/50 group-hover:shadow-2xl group-hover:shadow-purple-500/20">
+                                    
+                                    {/* Glow effect on hover */}
+                                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500/0 to-cyan-500/0 group-hover:from-purple-500/10 group-hover:to-cyan-500/10 transition-all duration-500 pointer-events-none" />
+                                    
+                                    {/* Popular badge */}
+                                    {category.popular && (
+                                        <div className="absolute -top-2 -right-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-3 py-1.5 rounded-full font-semibold shadow-lg shadow-purple-500/50 animate-pulse-subtle">
+                                            Popular
+                                        </div>
+                                    )}
+
+                                    {/* Professional Icon Badge with gradient */}
+                                    <div className={`relative w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg bg-gradient-to-br ${iconConfig.bgGradient} border border-gray-700/30`}>
+                                        <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${iconConfig.gradient} opacity-0 group-hover:opacity-20 transition-opacity duration-300`} />
+                                        <IconComponent className={`w-7 h-7 text-white relative z-10`} strokeWidth={2} />
+                                    </div>
+
+                                    {/* Category name with gradient on hover */}
+                                    <h3 className="font-bold text-lg text-gray-50 mb-2 tracking-wide transition-all duration-300 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400">
+                                        {category.name}
+                                    </h3>
+
+                                    {/* Tool count with subtle styling */}
+                                    <p className="text-sm text-gray-500 font-medium tracking-wide">
+                                        {category.count}
+                                    </p>
                                 </div>
-                            )}
-
-                            <div className={`w-12 h-12 ${category.color} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
-                                <category.icon className="w-6 h-6" />
                             </div>
-
-                            <h3 className="font-semibold text-gray-50 mb-2 transition-colors group-hover:bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-cyan-500">
-                                {category.name}
-                            </h3>
-
-                            <p className="text-sm text-gray-500">
-                                {category.count}
-                            </p>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>
