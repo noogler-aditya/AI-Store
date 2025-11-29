@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { toolsData } from '../../../data/tools';
+import Image from 'next/image';
+import { toolsData, Tool } from '../../../data/tools';
 import { Metadata } from 'next';
-// import BackButton from './BackButton'; // We will create this client component
+import ToolGrid from '../../../components/ToolGrid';
+
 
 // Define TypeScript interfaces
 interface CategoryPageProps {
@@ -10,19 +12,7 @@ interface CategoryPageProps {
   };
 }
 
-interface Tool {
-  id: string;
-  name: string;
-  icon: string;
-  description: string;
-  website: string;
-  category: string;
-  subcategory?: string;
-  rating?: number;
-  pricing?: string;
-  tags?: string[];
-  featured?: boolean;
-}
+
 
 // Helper function to convert URL slug to a proper name
 function formatCategoryName(slug: string): string {
@@ -33,6 +23,8 @@ function formatCategoryName(slug: string): string {
     'knowledge-management': 'Knowledge Management',
     'video-generation': 'Video Generation',
     'data-visualization': 'Data Visualization',
+    'voice-music': 'Voice & Music',
+    'research': 'Research',
   };
   if (specialCases[slug]) {
     return specialCases[slug];
@@ -50,7 +42,6 @@ function getToolsByCategory(category: string): Tool[] {
   );
 }
 
-// ✅ Use generateMetadata to handle the page title and other metadata
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const categoryName = formatCategoryName(params.slug);
   return {
@@ -59,12 +50,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   };
 }
 
-// ✅ The main page is now an async Server Component
 export default async function CategoryPage({ params }: CategoryPageProps) {
-  // Simulate a network delay to make the loading.tsx visible
-  // await new Promise(resolve => setTimeout(resolve, 1500));
-
-  // ✅ Fetch data directly inside the component
   const categoryName = formatCategoryName(params.slug);
   const tools = getToolsByCategory(categoryName);
 
@@ -77,9 +63,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             Category Not Found
           </h1>
           <p className="text-gray-50 mb-8">
-            The category you're looking for doesn't exist.
+            The category you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back to exploring our AI tools.
           </p>
-          {/* ✅ Use a Link component for navigation */}
           <Link
             href="/"
             className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500"
@@ -110,9 +95,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <span>/</span>
             <span className="text-gray-50 font-medium">{categoryName}</span>
           </nav>
-          
-          {/* ✅ Use the dedicated BackButton Client Component */}
-          {/* <BackButton /> */}
+
+
 
           {/* Category Title and Info */}
           <div className="text-center max-w-3xl mx-auto">
@@ -133,41 +117,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Tools Grid */}
       <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {tools.map((tool, index) => (
-              // ✅ Convert the clickable div to an anchor <a> tag for external links
-              <a
-                key={tool.id}
-                href={tool.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card p-6 transition-transform duration-200 cursor-pointer group relative rounded-xl bg-white/10 backdrop-blur-md hover:scale-105"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* ... The rest of your card's inner content ... */}
-                <div className="relative flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-green-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 shadow-sm">
-                      {tool.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-50 bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-cyan-500">
-                        {tool.name}
-                      </h3>
-                      {/* ... other inner elements like featured tag ... */}
-                    </div>
-                  </div>
-                  {/* ... arrow icon ... */}
-                </div>
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed line-clamp-3">
-                  {tool.description}
-                </p>
-                {/* ... other card metadata ... */}
-              </a>
-            ))}
-          </div>
-        </div>
+        <ToolGrid initialTools={tools} />
       </section>
     </main>
   );

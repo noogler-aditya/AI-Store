@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
-import {Inter} from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '../components/main/Navbar';
 
+import { Analytics } from "@vercel/analytics/react"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+
 const inter = Inter({ subsets: ["latin"] });
-// import AuroraBackground from '../components/AuroraBackground';
+
 export const metadata: Metadata = {
   title: 'AI Toolkit Hub - Find the Right AI Tool in Seconds',
   description: 'Discover, compare, and get AI-powered recommendations for the best AI tools. Trusted by 10,000+ students and professionals.',
@@ -17,20 +20,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // <html lang="en">
-    //   <body className="bg-gray-900"> {/* Set a fallback background color */}
-    //     <div className="min-h-screen w-full relative">
-    //       <AuroraBackground /> {/* The animated background */}
-    //       <main className="relative z-10">{children}</main> {/* Your content on top */}
-    //     </div>
-    //   </body>
-    // </html>
+
 
     <html>
-     <body
+      <body
         className={`${inter.className} bg-[#030014] overflow-y-scroll overflow-x-hidden`}>
-          <Navbar/>
-          {children}
+        <Navbar />
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
