@@ -178,6 +178,16 @@ export const toolsData: Tool[] = [
     ,
     pricing: 'Freemium'
   },
+  {
+    id: '104',
+    name: 'Decktopus',
+    description: 'World\'s #1 AI presentation generator for professional slides',
+    website: 'https://decktopus.com',
+    category: 'Presentation',
+    rating: 4.6,
+    logo: 'https://icon.horse/icon/decktopus.com',
+    pricing: 'Freemium'
+  },
 
   // AI CODING ASSISTANCE
   {
@@ -356,6 +366,17 @@ export const toolsData: Tool[] = [
     ,
     pricing: 'Free'
   },
+  {
+    id: '105',
+    name: 'Leonardo.ai',
+    description: 'Advanced AI image generation platform for high-quality creative assets',
+    website: 'https://leonardo.ai',
+    category: 'Image Generation',
+    rating: 4.7,
+    logo: 'https://icon.horse/icon/leonardo.ai',
+    pricing: 'Freemium'
+  },
+
 
   // AI SPREADSHEET
   {
@@ -1089,6 +1110,16 @@ export const toolsData: Tool[] = [
     rating: 4.7,
     logo: 'https://icon.horse/icon/consensus.app'
     ,
+    pricing: 'Freemium'
+  },
+  {
+    id: '107',
+    name: 'Elicit',
+    description: 'AI research assistant that automates research workflows',
+    website: 'https://elicit.com',
+    category: 'Research',
+    rating: 4.6,
+    logo: 'https://icon.horse/icon/elicit.com',
     pricing: 'Freemium'
   },
 
